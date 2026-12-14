@@ -110,6 +110,7 @@ class DeviceApiProvider(
             val soundAdMuted = root.optBoolean("soundAdMuted", false)
             val preferredRendition = root.optString("preferredRendition", null)
             val offerRailJson = root.optJSONObject("offerRail")?.toString()
+            val radioJson = root.optJSONObject("radio")?.toString()
             val config = root.optJSONObject("config")?.let {
                 PlayerConfig(
                     retryIntervalMs = if (it.has("retryIntervalMs")) it.getLong("retryIntervalMs") else null,
@@ -132,6 +133,7 @@ class DeviceApiProvider(
                     soundAdMuted = soundAdMuted,
                     preferredRendition = preferredRendition,
                     offerRailJson = offerRailJson,
+                    radioJson = radioJson,
                 )
             }
             fun parseItems(arr: JSONArray) = (0 until arr.length()).map { i ->
@@ -179,6 +181,7 @@ class DeviceApiProvider(
                 soundAdMuted = soundAdMuted,
                 preferredRendition = preferredRendition,
                     offerRailJson = offerRailJson,
+                    radioJson = radioJson,
             )
         } finally {
             conn.disconnect()

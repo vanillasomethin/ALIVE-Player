@@ -171,6 +171,11 @@ class DevicePrefs(private val context: Context) {
     fun setOfferRail(json: String?) { statusPrefs.edit().putString(KEY_OFFER_RAIL, json).apply() }
     fun getOfferRail(): String? = statusPrefs.getString(KEY_OFFER_RAIL, null)
 
+    // The store's in-store radio (studio Store.radioEnabled), raw JSON or null for none.
+    // Written on every plan poll; read by radio/RadioPlayer at each item boundary.
+    fun setRadio(json: String?) { statusPrefs.edit().putString(KEY_RADIO, json).apply() }
+    fun getRadio(): String? = statusPrefs.getString(KEY_RADIO, null)
+
     // ── OTA update state ───────────────────────────────────────────────────────────
     // A newer APK has been downloaded and verified; it is waiting either for a silent
     // install (device owner / self-installer-of-record) or for an operator to press
@@ -356,6 +361,7 @@ class DevicePrefs(private val context: Context) {
         private const val KEY_DL_READ_TIMEOUT_MS     = "cfg_dl_read_timeout_ms"
         private const val KEY_SOUND_AD_MUTED         = "cfg_sound_ad_muted"
         private const val KEY_OFFER_RAIL         = "offer_rail_json"
+        private const val KEY_RADIO              = "radio_json"
 
         private const val KEY_UPDATE_READY_VC        = "update_ready_version_code"
         private const val KEY_UPDATE_READY_NAME      = "update_ready_version_name"

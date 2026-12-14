@@ -80,6 +80,7 @@ class PlanFetchWorker(
             }
             prefs.setSoundAdMuted(result.soundAdMuted)
             prefs.setOfferRail(result.offerRailJson)
+            prefs.setRadio(result.radioJson)
 
             if (!result.notModified && result.rawJson != null) {
                 dao.upsert(

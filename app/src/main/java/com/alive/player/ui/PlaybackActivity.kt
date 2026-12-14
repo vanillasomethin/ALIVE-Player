@@ -82,6 +82,7 @@ class PlaybackActivity : Activity() {
     private lateinit var offlineBadge: TextView
     private lateinit var diagOverlay: FrameLayout
     private lateinit var offerRail: OfferRail
+    private lateinit var radio: com.alive.player.radio.RadioPlayer
     private lateinit var diagDeviceId: TextView
     private lateinit var diagIp: TextView
     private lateinit var diagVersion: TextView
@@ -242,8 +243,8 @@ class PlaybackActivity : Activity() {
 
             // Store offers ticking beside the ad, decided per item (ui/OfferRail). Bound
             // mid-item too, so catch up with whatever is on screen right now.
-            eng.onItemStarted = { item -> offerRail.onItem(item) }
-            if (!eng.isWaitingForContent) offerRail.onItem(eng.currentPlanItem())
+            eng.onItemStarted = { item -> offerRail.onItem(item); radio.onItem(item) }
+            if (!eng.isWaitingForContent) { offerRail.onItem(eng.currentPlanItem()); radio.onItem(eng.currentPlanItem()) }
 
             eng.attachViews(playerView, playerViewB, imageView, webView)
             bound = true
@@ -268,6 +269,7 @@ class PlaybackActivity : Activity() {
         contentRotator    = findViewById(R.id.content_rotator)
         applyContentRotation()
         offerRail         = OfferRail(this, contentRotator, listOf(playerView, playerViewB, imageView, webView))
+        radio             = com.alive.player.radio.RadioPlayer(this) { engine }
         waitingOverlay    = findViewById(R.id.waiting_overlay)
         waitingProgress   = findViewById(R.id.waiting_progress)
         statusIcon        = findViewById(R.id.status_icon)
@@ -697,6 +699,7 @@ class PlaybackActivity : Activity() {
         engine?.onGlassWedged = null
         engine?.onItemStarted = null
         offerRail.release()
+        radio.release()
         engine?.detachViews()
         if (bound) {
             unbindService(connection)

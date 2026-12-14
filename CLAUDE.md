@@ -54,3 +54,6 @@ Backend: `https://wearealive.in` (Next.js + Prisma + Postgres). Branch: `claude/
 - **Simplicity first** — minimal code impact; touch only what's necessary.
 - **No laziness** — find root causes; no temporary fixes; senior-engineer standards.
 - **No speculation** — read the actual source before making assumptions about contracts or behaviour.
+
+## In-store radio (2026-12-14)
+The plan's top-level `radio` (studio `Store.radioEnabled`, `src/lib/radio.ts`) is stored by `PlanFetchWorker` into `DevicePrefs.radio_json` on every poll (it is outside planHash) and played by `radio/RadioPlayer` on its own audio-only ExoPlayer. Decisions live in the pure `radio/RadioPolicy` (JVM-tested): silent without a radio, only inside its India-time windows, never while `PlaybackEngine.itemHeard` (the Sound Ad or an item's own track), volume capped at 70%. It takes no audio focus. Tracks download through `AssetDownloader` as contentId `radio`, version = track id. Written without an Android SDK to compile against: build and run `RadioPolicyTest` before shipping an APK.

@@ -56,6 +56,9 @@ data class FetchPlanResult(
     // The store's offer rail as raw JSON (studio plan `offerRail`), null = no rail. Not in
     // planHash: read on every poll, like soundAdMuted. See ui/OfferRail.
     val offerRailJson: String? = null,
+    // The store's in-store radio as raw JSON (studio plan `radio`), null = no radio. Not in
+    // planHash: read on every poll, like offerRail. See radio/RadioPlayer.
+    val radioJson: String? = null,
 )
 
 data class PopEventPayload(

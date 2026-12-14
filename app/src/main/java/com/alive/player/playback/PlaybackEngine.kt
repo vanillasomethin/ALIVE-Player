@@ -476,10 +476,17 @@ class PlaybackEngine(private val context: Context) {
     }
 
     /** Volume for the item's VIDEO, after starting its separate track if it has one. */
+    /** True while the current item is being heard (the Sound Ad, or an item's own track).
+     *  The in-store radio stays silent for exactly this long. */
+    @Volatile var itemHeard: Boolean = false
+        private set
+
     private fun applyItemSound(item: PlanItem): Float {
         stopItemAudio()
+        itemHeard = false
         val vol = resolveVolume(item)
         if (vol <= 0f) return 0f
+        itemHeard = true
         return if (startItemAudio(item, vol)) 0f else vol
     }
 
